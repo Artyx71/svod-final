@@ -1,0 +1,158 @@
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("construction/inter-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("construction/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+2000-206F,U+2191,U+2193;
+}
+.construction-story {
+  --construction-bg: #111317;
+  --construction-text: #f2f0eb;
+  --construction-muted: #b2b0aa;
+  --stage-distance: clamp(255px, 46svh, 430px);
+  font-family: var(--site-font, Inter), system-ui, sans-serif;
+  min-height: calc(100svh + 6 * var(--stage-distance));
+  background: var(--construction-bg);
+}
+.construction-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse 100% 77% at 50% 40%, #4a2e2170, #11131700);
+}
+.construction-canvas {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 1440px, calc(100svh * 12 / 7));
+  aspect-ratio: 12 / 7;
+  isolation: isolate;
+}
+.construction-canvas h2 {
+  position: absolute;
+  z-index: 1;
+  top: 8.571%;
+  left: 8.333%;
+  width: 31.112%;
+  margin: 0;
+  color: var(--construction-text);
+  font-size: 3.056cqw;
+  line-height: 1.18;
+  font-weight: 600;
+}
+.construction-visual {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.construction-visual img {
+  position: absolute;
+  display: block;
+  top: 13.333%;
+  height: auto;
+  opacity: 0;
+}
+.construction-technical { left: 25%; width: 66.667%; }
+.construction-visual [data-arc=""],
+.construction-visual [data-survey=""] { opacity: 1; }
+.construction-viewport {
+  position: absolute;
+  top: 8.3%;
+  left: 23.8%;
+  width: 73.2%;
+  height: 91%;
+}
+.construction-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+}
+.construction-viewport canvas:active { cursor: grabbing; }
+.construction-viewport canvas:focus-visible { outline: 1px solid #e58a4b9c; outline-offset: -2px; }
+.construction-loading {
+  position: absolute;
+  right: 8.333%;
+  bottom: 4%;
+  margin: 0;
+  padding: .5em .7em;
+  background: #111317dc;
+  color: var(--construction-muted);
+  font-size: clamp(11px, 1cqw, 14px);
+}
+.construction-loading:empty { display: none; }
+.construction-caption button {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--construction-muted);
+  cursor: pointer;
+}
+.construction-caption button:hover { color: var(--construction-text); }
+.construction-caption {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  top: 87.62%;
+  left: 8.333%;
+  min-height: 3.333cqw;
+  color: var(--construction-muted);
+  font-size: .972cqw;
+  white-space: nowrap;
+}
+.construction-caption span[aria-hidden] { margin-left: .35em; }
+.construction-caption button { min-height: inherit; gap: .3em; }
+.construction-gesture {
+  position: absolute;
+  right: 8.333%;
+  bottom: 2%;
+  margin: 0;
+  color: var(--construction-muted);
+  font-size: clamp(11px, .9cqw, 14px);
+  pointer-events: none;
+}
+.construction-gesture-touch { display: none; }
+@media (pointer: coarse) {
+  .construction-gesture-mouse { display: none; }
+  .construction-gesture-touch { display: inline; }
+}
+
+@media (max-width: 760px) and (max-aspect-ratio: 1 / 1) {
+  .construction-story { --stage-distance: clamp(230px, 46svh, 360px); }
+  .construction-canvas {
+    display: grid;
+    width: min(100%, 520px);
+    aspect-ratio: auto;
+    padding: 20px 20px 16px;
+  }
+  .construction-canvas h2,
+  .construction-visual,
+  .construction-caption { position: relative; inset: auto; }
+  .construction-canvas h2 { width: auto; font-size: clamp(30px, 8.5cqw, 44px); }
+  .construction-visual { margin-inline: -16px; height: min(76cqw, max(110px, 100svh - 274px)); }
+  .construction-visual img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .construction-visual .construction-technical { inset-inline: 1%; width: 98%; }
+  .construction-viewport { inset: 0; width: 100%; height: 100%; }
+  .construction-caption { min-height: 38px; margin-top: 5px; font-size: 13px; }
+  .construction-gesture { position: static; font-size: 11px; }
+}
